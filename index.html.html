@@ -1,0 +1,427 @@
+<!-- ... existing code ... -->
+    .fc-card-legend {
+      background: linear-gradient(160deg, #422006 0%, #1e1b4b 55%, #09090b 100%);
+      border: 1.5px solid rgba(253, 224, 71, 0.92);
+      box-shadow: 0 0 22px rgba(250, 204, 21, 0.28), inset 0 0 18px rgba(250, 204, 21, 0.18);
+    }
+
+    /* Distinct FC-style card tiers (أيقونة، هيرو، تشكيلة العام، ذهبي نادر، خاص) */
+    .card-tier-icon {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(155deg, #1c1917 0%, #292524 45%, #09090b 100%);
+      border: 1.5px solid rgba(253, 230, 138, 0.95);
+      box-shadow: 0 0 24px rgba(250, 204, 21, 0.34), inset 0 0 16px rgba(254, 240, 138, 0.16);
+    }
+    .card-tier-icon::after {
+      content: '';
+      position: absolute;
+      inset: -120% -40%;
+      background: linear-gradient(115deg, transparent 35%, rgba(254, 249, 195, 0.26) 50%, transparent 65%);
+      transform: rotate(12deg);
+      pointer-events: none;
+    }
+    .card-tier-hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(155deg, #3b0764 0%, #1e1b4b 52%, #09090b 100%);
+      border: 1.5px solid rgba(232, 121, 249, 0.92);
+      box-shadow: 0 0 22px rgba(192, 132, 252, 0.35), inset 0 0 16px rgba(34, 211, 238, 0.14);
+    }
+    .card-tier-toty {
+      background: linear-gradient(155deg, #0c4a6e 0%, #172554 55%, #020617 100%);
+      border: 1.5px solid rgba(56, 189, 248, 0.92);
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.32), inset 0 0 16px rgba(250, 204, 21, 0.14);
+    }
+    .card-tier-gold {
+      background: linear-gradient(155deg, #713f12 0%, #422006 55%, #1c1917 100%);
+      border: 1.5px solid rgba(250, 204, 21, 0.85);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5), inset 0 0 12px rgba(250, 204, 21, 0.14);
+    }
+    .card-tier-special {
+      background: linear-gradient(155deg, #064e3b 0%, #0f172a 58%, #020617 100%);
+      border: 1.5px solid rgba(52, 211, 153, 0.82);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45), inset 0 0 12px rgba(52, 211, 153, 0.12);
+    }
+
+    /* Pitch slot mini card */
+    .pitch-slot-card {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 74px;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      z-index: 10;
+    }
+    @media (min-width: 640px) {
+      .pitch-slot-card {
+        width: 90px;
+      }
+    }
+<!-- ... existing code ... -->
+    <!-- Edit Club Name Modal -->
+    <div id="modal-club-name" class="hidden absolute inset-0 z-[60] flex items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4">
+<!-- ... existing code ... -->
+        <div class="flex gap-2">
+          <button id="btn-save-club-name" class="flex-1 py-2.5 rounded-xl bg-yellow-400 text-slate-950 font-black">حفظ</button>
+          <button id="btn-cancel-club-name" class="flex-1 py-2.5 rounded-xl bg-white/10 text-white font-bold">إلغاء</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stadium / Kit / Ball Customization Modal -->
+    <div id="modal-customize" class="hidden absolute inset-0 z-[62] flex items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
+      <div class="w-full max-w-sm rounded-3xl bg-slate-900 border border-yellow-400/35 p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="text-lg font-black text-yellow-300">تخصيص الملعب والطقم والكرة</h3>
+          <button id="btn-close-customize" class="text-xs px-2.5 py-1 rounded-lg bg-white/10 text-white font-bold">إغلاق</button>
+        </div>
+        <div class="space-y-2">
+          <div class="text-xs font-bold text-slate-300">لون الطقم الأساسي</div>
+          <div id="kit-palette" class="grid grid-cols-4 gap-2"></div>
+        </div>
+        <div class="space-y-2">
+          <div class="text-xs font-bold text-slate-300">لون الأحذية (النعل)</div>
+          <div id="boot-palette" class="grid grid-cols-4 gap-2"></div>
+        </div>
+        <div class="space-y-2">
+          <div class="text-xs font-bold text-slate-300">إضاءة الملعب</div>
+          <div class="grid grid-cols-3 gap-2">
+            <button data-stadium="hdr" class="stadium-opt py-2 rounded-xl text-xs font-black bg-yellow-400 text-slate-950">ليلي HDR</button>
+            <button data-stadium="emerald" class="stadium-opt py-2 rounded-xl text-xs font-black bg-white/10 text-white">زمردي</button>
+            <button data-stadium="sunset" class="stadium-opt py-2 rounded-xl text-xs font-black bg-white/10 text-white">غروب ذهبي</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Player Card Inspect Modal -->
+    <div id="modal-player-inspect" class="hidden absolute inset-0 z-[65] flex items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
+      <div id="player-inspect-card" class="w-full max-w-xs rounded-3xl p-5 text-center card-tier-gold"></div>
+    </div>
+
+    <!-- Live Commentary Banner (Match) -->
+    <div id="match-commentary" class="hidden pointer-events-none fixed top-14 left-1/2 -translate-x-1/2 z-[45] px-4 py-1.5 rounded-full bg-slate-950/85 border border-amber-400/50 text-amber-200 text-xs font-black shadow-xl max-w-[92vw] truncate"></div>
+
+    <!-- Toast -->
+    <div id="toast" class="hidden pointer-events-none fixed top-16 left-1/2 -translate-x-1/2 z-[70] px-5 py-2.5 rounded-2xl bg-slate-900/95 border border-yellow-400/60 text-yellow-200 font-black text-sm shadow-2xl"></div>
+      const PLAYSTYLES = {
+        finesse:  { label: 'تسديدة مقوسة', icon: '🌀', color: 'text-amber-300 border-amber-400/40 bg-amber-500/15' },
+        power:    { label: 'صاروخية',      icon: '💥', color: 'text-rose-300 border-rose-400/40 bg-rose-500/15' },
+        quick:    { label: 'مراوغ سريع',   icon: '⚡', color: 'text-emerald-300 border-emerald-400/40 bg-emerald-500/15' },
+        bruiser:  { label: 'صخرة دفاع',    icon: '🛡️', color: 'text-sky-300 border-sky-400/40 bg-sky-500/15' },
+        incisive: { label: 'تمريرة دقيقة', icon: '🎯', color: 'text-violet-300 border-violet-400/40 bg-violet-500/15' },
+        deflector:{ label: 'قفاز ذهبي',    icon: '🧤', color: 'text-cyan-300 border-cyan-400/40 bg-cyan-500/15' }
+      };
+
+      const PLAYER_ROSTER = [
+        // Starter 11 + Bench Substitutes (6) + Market Stars (OVR capped at 130, with DEF/PAC/SHO + PlayStyles)
+        { id: 'p_st1',  name: 'سالم',      pos: 'ST',  ovr: 106, tier: 'hero',    number: 10, def: 62,  pac: 114, sho: 110, pas: 101, playStyles: ['finesse', 'quick'],     price: 0, skin: '#cf9b6d', hair: '#151210', hairStyle: 'fade',  beard: true },
+        { id: 'p_lw1',  name: 'فهد',       pos: 'LW',  ovr: 102, tier: 'special', number: 11, def: 58,  pac: 116, sho: 99,  pas: 98,  playStyles: ['quick', 'incisive'],    price: 0, skin: '#b97742', hair: '#0c0c0d', hairStyle: 'curly', beard: false },
+        { id: 'p_cam1', name: 'أوتافيو',   pos: 'CAM', ovr: 108, tier: 'hero',    number: 25, def: 82,  pac: 105, sho: 104, pas: 113, playStyles: ['incisive', 'finesse'],  price: 0, skin: '#e8bfa8', hair: '#3b2920', hairStyle: 'swept', beard: true },
+        { id: 'p_rw1',  name: 'ماني',      pos: 'RW',  ovr: 107, tier: 'hero',    number: 10, def: 65,  pac: 115, sho: 108, pas: 102, playStyles: ['power', 'quick'],       price: 0, skin: '#864f25', hair: '#0b0b0b', hairStyle: 'buzz',  beard: true },
+        { id: 'p_cm1',  name: 'بروزوفيتش', pos: 'CM',  ovr: 106, tier: 'gold',    number: 77, def: 104, pac: 96,  sho: 98,  pas: 114, playStyles: ['incisive', 'bruiser'],  price: 0, skin: '#ecc293', hair: '#271c15', hairStyle: 'side',  beard: true },
+        { id: 'p_cm2',  name: 'فوفانا',    pos: 'CM',  ovr: 101, tier: 'special', number: 6,  def: 103, pac: 104, sho: 94,  pas: 99,  playStyles: ['bruiser', 'power'],     price: 0, skin: '#744422', hair: '#0b0b0b', hairStyle: 'curly', beard: false },
+        { id: 'p_lb1',  name: 'تيليس',     pos: 'LB',  ovr: 100, tier: 'gold',    number: 15, def: 101, pac: 103, sho: 88,  pas: 104, playStyles: ['incisive', 'finesse'],  price: 0, skin: '#dfa86c', hair: '#2a2019', hairStyle: 'swept', beard: true },
+        { id: 'p_cb1',  name: 'لابورت',    pos: 'CB',  ovr: 107, tier: 'toty',    number: 27, def: 114, pac: 93,  sho: 76,  pas: 101, playStyles: ['bruiser', 'incisive'],  price: 0, skin: '#f0c69b', hair: '#4a3525', hairStyle: 'side',  beard: true },
+        { id: 'p_cb2',  name: 'عبدالإله',  pos: 'CB',  ovr: 99,  tier: 'special', number: 4,  def: 104, pac: 98,  sho: 72,  pas: 91,  playStyles: ['bruiser'],              price: 0, skin: '#bd7c46', hair: '#111010', hairStyle: 'fade',  beard: true },
+        { id: 'p_rb1',  name: 'سلطان',     pos: 'RB',  ovr: 100, tier: 'gold',    number: 2,  def: 100, pac: 108, sho: 84,  pas: 98,  playStyles: ['quick', 'bruiser'],     price: 0, skin: '#cfa072', hair: '#121010', hairStyle: 'fade',  beard: true },
+        { id: 'p_gk1',  name: 'نواف',      pos: 'GK',  ovr: 102, tier: 'gold',    number: 1,  def: 106, pac: 92,  sho: 74,  pas: 95,  playStyles: ['deflector'],            price: 0, skin: '#deb07e', hair: '#1c1815', hairStyle: 'short', beard: false },
+
+        // Substitutes / Bench (البدلاء)
+        { id: 'p_sub1', name: 'تاليسكا',   pos: 'CAM', ovr: 109, tier: 'hero',    number: 94, def: 74,  pac: 107, sho: 116, pas: 103, playStyles: ['finesse', 'power'],     price: 0, skin: '#d8a675', hair: '#1e1915', hairStyle: 'swept', beard: true },
+        { id: 'p_sub2', name: 'أيمن يحيى', pos: 'LW',  ovr: 96,  tier: 'special', number: 29, def: 54,  pac: 112, sho: 92,  pas: 90,  playStyles: ['quick'],                price: 0, skin: '#8d562b', hair: '#0d0c0c', hairStyle: 'fade',  beard: true },
+        { id: 'p_sub3', name: 'النجعي',    pos: 'CM',  ovr: 97,  tier: 'gold',    number: 14, def: 88,  pac: 98,  sho: 91,  pas: 102, playStyles: ['incisive'],             price: 0, skin: '#e6bc93', hair: '#4a3525', hairStyle: 'side',  beard: false },
+        { id: 'p_sub4', name: 'لاجامي',    pos: 'CB',  ovr: 98,  tier: 'gold',    number: 78, def: 102, pac: 101, sho: 70,  pas: 90,  playStyles: ['bruiser'],              price: 0, skin: '#c4854f', hair: '#131110', hairStyle: 'buzz',  beard: true },
+        { id: 'p_sub5', name: 'الغنام',    pos: 'RB',  ovr: 95,  tier: 'special', number: 12, def: 94,  pac: 105, sho: 81,  pas: 94,  playStyles: ['quick'],                price: 0, skin: '#d5a273', hair: '#1a1512', hairStyle: 'short', beard: false },
+        { id: 'p_sub6', name: 'العقيدي',   pos: 'GK',  ovr: 94,  tier: 'special', number: 44, def: 98,  pac: 89,  sho: 68,  pas: 89,  playStyles: ['deflector'],            price: 0, skin: '#e2b588', hair: '#2c221b', hairStyle: 'short', beard: true },
+
+        // Market Stars (up to 130 OVR)
+        { id: 'p_cr7',  name: 'رونالدو',   pos: 'ST',  ovr: 130, tier: 'icon',    number: 7,  def: 76,  pac: 126, sho: 130, pas: 118, playStyles: ['power', 'finesse'],     price: 4500, skin: '#dfa972', hair: '#1b1714', hairStyle: 'fade',  beard: false, legend: true },
+        { id: 'p_mba',  name: 'مبابي',     pos: 'ST',  ovr: 126, tier: 'toty',    number: 9,  def: 71,  pac: 130, sho: 125, pas: 115, playStyles: ['quick', 'power'],       price: 3800, skin: '#885126', hair: '#0c0c0c', hairStyle: 'buzz',  beard: true,  legend: true },
+        { id: 'p_mes',  name: 'ميسي',      pos: 'RW',  ovr: 129, tier: 'icon',    number: 30, def: 74,  pac: 122, sho: 128, pas: 130, playStyles: ['finesse', 'incisive'],  price: 4200, skin: '#ecc39b', hair: '#38281e', hairStyle: 'side',  beard: true,  legend: true },
+        { id: 'p_bel',  name: 'بيلينجهام', pos: 'CAM', ovr: 122, tier: 'hero',    number: 5,  def: 109, pac: 117, sho: 118, pas: 124, playStyles: ['incisive', 'power'],    price: 3400, skin: '#ab7243', hair: '#0e0d0c', hairStyle: 'curly', beard: false, legend: true },
+        { id: 'p_vvd',  name: 'فان دايك',  pos: 'CB',  ovr: 123, tier: 'toty',    number: 4,  def: 130, pac: 112, sho: 86,  pas: 114, playStyles: ['bruiser', 'incisive'],  price: 3200, skin: '#9d663b', hair: '#181310', hairStyle: 'long',  beard: true },
+        { id: 'p_vin',  name: 'فينيسيوس',  pos: 'LW',  ovr: 120, tier: 'hero',    number: 20, def: 64,  pac: 129, sho: 116, pas: 116, playStyles: ['quick', 'finesse'],     price: 3000, skin: '#744423', hair: '#0c0c0c', hairStyle: 'curly', beard: false, legend: true },
+        { id: 'p_cur',  name: 'كورتوا',    pos: 'GK',  ovr: 119, tier: 'toty',    number: 13, def: 128, pac: 98,  sho: 75,  pas: 105, playStyles: ['deflector'],            price: 2800, skin: '#f0c79e', hair: '#473324', hairStyle: 'short', beard: true }
+      ];
+<!-- ... existing code ... -->
+      function getRosterPlayer(id) {
+        return PLAYER_ROSTER.find(p => p.id === id) || PLAYER_ROSTER[0];
+      }
+
+      const MAX_OVR = 130;
+      const TIER_META = {
+        icon:    { label: 'أيقونة',        badgeClass: 'bg-amber-400/25 text-amber-200 border-amber-300/70', cardClass: 'card-tier-icon',    crest: '👑' },
+        hero:    { label: 'هيرو',          badgeClass: 'bg-fuchsia-500/25 text-fuchsia-200 border-fuchsia-300/70', cardClass: 'card-tier-hero',    crest: '⚡' },
+        toty:    { label: 'تشكيلة العام',  badgeClass: 'bg-sky-500/25 text-sky-200 border-sky-300/70',       cardClass: 'card-tier-toty',    crest: '💎' },
+        gold:    { label: 'ذهبي نادر',     badgeClass: 'bg-yellow-500/20 text-yellow-200 border-yellow-400/60', cardClass: 'card-tier-gold',    crest: '★' },
+        special: { label: 'خاص',           badgeClass: 'bg-emerald-500/20 text-emerald-200 border-emerald-400/60', cardClass: 'card-tier-special', crest: '◆' }
+      };
+
+      function getTierMeta(p) {
+        return TIER_META[p.tier] || (p.legend ? TIER_META.icon : TIER_META.gold);
+      }
+
+      function cap130(val) {
+        return Math.max(1, Math.min(MAX_OVR, Math.round(val)));
+      }
+
+      function getTeamOVR() {
+        const sum = save.lineup.reduce((acc, id) => acc + cap130(getRosterPlayer(id).ovr), 0);
+        return cap130(sum / save.lineup.length);
+      }
+
+      function renderCardHTML(p, opts = {}) {
+        const tier = getTierMeta(p);
+        const pos = opts.overridePos || p.pos;
+        const ovr = cap130(p.ovr);
+        const def = cap130(p.def ?? 75);
+        const pac = cap130(p.pac ?? 80);
+        const sho = cap130(p.sho ?? 80);
+        const isGk = pos === 'GK';
+        const jCol = p.tier === 'icon' ? '#fef08a' : (isGk ? '#22c55e' : (save.kitColor || '#facc15'));
+        const cCol = p.tier === 'icon' ? '#78350f' : (isGk ? '#052e16' : '#1d4ed8');
+        const styles = (p.playStyles || []).map(k => PLAYSTYLES[k]).filter(Boolean);
+        const stylesHTML = styles.length
+          ? `<div class="flex flex-wrap justify-center gap-1 mt-1">${styles.map(s => `<span class="text-[8px] font-black px-1.5 py-0.5 rounded-full border ${s.color}">${s.icon} ${s.label}</span>`).join('')}</div>`
+          : '';
+        return `
+          <div data-inspect-player="${p.id}" class="relative rounded-2xl p-2.5 text-center cursor-pointer ${tier.cardClass}">
+            <div class="flex items-center justify-between gap-1 mb-1">
+              <div class="flex items-baseline gap-1 leading-none">
+                <span class="text-base sm:text-lg font-black text-yellow-300 tabular-nums">${ovr}</span>
+                <span class="text-[9px] font-black px-1 py-0.5 rounded bg-black/60 text-white">${pos}</span>
+              </div>
+              <span class="text-[9px] font-black px-1.5 py-0.5 rounded-full border ${tier.badgeClass}">${tier.crest} ${tier.label}</span>
+            </div>
+            ${createPlayerFaceSVG(p, 54, jCol, cCol)}
+            <div class="text-xs sm:text-sm font-black text-white truncate mt-1">${p.name}</div>
+            ${stylesHTML}
+            <div class="grid grid-cols-3 gap-1 mt-1.5 pt-1.5 border-t border-white/15 text-[9px] font-extrabold tabular-nums">
+              <div class="rounded bg-black/35 py-0.5"><span class="text-sky-300 block leading-none">دفاع</span><span class="text-white">${def}</span></div>
+              <div class="rounded bg-black/35 py-0.5"><span class="text-emerald-300 block leading-none">سرعة</span><span class="text-white">${pac}</span></div>
+              <div class="rounded bg-black/35 py-0.5"><span class="text-rose-300 block leading-none">تسديد</span><span class="text-white">${sho}</span></div>
+            </div>
+            ${opts.footerHTML || ''}
+          </div>
+        `;
+      }
+<!-- ... existing code ... -->
+        // 11-Player Vertical Pitch Slots
+        const slotsWrap = document.getElementById('squad-formation-slots');
+        slotsWrap.innerHTML = form.slots.map((slot, idx) => {
+          const p = getRosterPlayer(save.lineup[idx]);
+          const tier = getTierMeta(p);
+          const isSelected = selectedSlotIndex === idx;
+          const isGk = slot.pos === 'GK';
+          const jCol = tier === TIER_META.icon ? '#fef08a' : (isGk ? '#22c55e' : '#facc15');
+          const cCol = tier === TIER_META.icon ? '#78350f' : (isGk ? '#052e16' : '#1d4ed8');
+          const def = cap130(p.def ?? 75);
+          const pac = cap130(p.pac ?? 80);
+          const sho = cap130(p.sho ?? 80);
+          return `
+            <div data-slot-idx="${idx}" style="left:${slot.px}%; top:${slot.py}%;" class="pitch-slot-card rounded-xl p-1 text-center ${tier.cardClass} ${isSelected ? 'pitch-slot-selected' : ''}">
+              <div class="flex items-center justify-between px-0.5 leading-none mb-0.5">
+                <span class="text-[10px] font-black text-yellow-300 tabular-nums">${cap130(p.ovr)}</span>
+                <span class="text-[8px] font-black px-1 rounded bg-black/65 text-white">${slot.pos}</span>
+              </div>
+              <div class="text-[7px] font-black text-yellow-200/95 truncate leading-none mb-0.5">${tier.crest} ${tier.label}</div>
+              ${createPlayerFaceSVG(p, 38, jCol, cCol)}
+              <div class="text-[9px] font-black text-white truncate mt-0.5 leading-tight">${p.name}</div>
+              <div class="grid grid-cols-3 gap-0.5 mt-0.5 text-[7px] font-extrabold tabular-nums bg-black/45 rounded px-0.5 py-0.5">
+                <span class="text-sky-300">د${def}</span>
+                <span class="text-emerald-300">س${pac}</span>
+                <span class="text-rose-300">ت${sho}</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+<!-- ... existing code ... -->
+        mList.querySelectorAll('[data-claim]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const m = save.missions.find(x => x.id === btn.dataset.claim);
+            if (!m || m.claimed || m.progress < m.target) return;
+            m.claimed = true; save.coins += m.reward; persist(); sfx.playCheer();
+            showToast(`تم استلام +${m.reward.toLocaleString()} كوينز!`);
+            renderAllHub();
+          });
+        });
+
+        // Card inspection on tap (ignoring action buttons inside card)
+        document.querySelectorAll('[data-inspect-player]').forEach(card => {
+          card.addEventListener('click', (e) => {
+            if (e.target.closest('button')) return;
+            const p = getRosterPlayer(card.dataset.inspectPlayer);
+            const tier = getTierMeta(p);
+            const inspectModal = document.getElementById('modal-player-inspect');
+            const inspectCard = document.getElementById('player-inspect-card');
+            inspectCard.className = `w-full max-w-xs rounded-3xl p-5 text-center ${tier.cardClass}`;
+            const styles = (p.playStyles || []).map(k => PLAYSTYLES[k]).filter(Boolean);
+            inspectCard.innerHTML = `
+              <div class="flex items-center justify-between mb-2">
+                <div class="text-right leading-none">
+                  <div class="text-3xl font-black text-yellow-300 tabular-nums">${cap130(p.ovr)}</div>
+                  <div class="text-xs font-black text-white mt-0.5">${p.pos} • #${p.number}</div>
+                </div>
+                <span class="text-xs font-black px-2.5 py-1 rounded-full border ${tier.badgeClass}">${tier.crest} ${tier.label}</span>
+              </div>
+              ${createPlayerFaceSVG(p, 96, tier === TIER_META.icon ? '#fef08a' : (save.kitColor || '#facc15'), '#1d4ed8')}
+              <h3 class="text-2xl font-black text-white mt-2">${p.name}</h3>
+              <div class="flex flex-wrap justify-center gap-1.5 mt-2">
+                ${styles.map(s => `<span class="text-[10px] font-black px-2 py-0.5 rounded-full border ${s.color}">${s.icon} ${s.label}</span>`).join('')}
+              </div>
+              <div class="grid grid-cols-2 gap-2 mt-4 text-xs font-black">
+                <div class="p-2 rounded-xl bg-black/45 border border-white/10"><span class="text-sky-300 block">دفاع (DEF)</span><span class="text-lg text-white tabular-nums">${cap130(p.def ?? 75)}</span></div>
+                <div class="p-2 rounded-xl bg-black/45 border border-white/10"><span class="text-emerald-300 block">سرعة (PAC)</span><span class="text-lg text-white tabular-nums">${cap130(p.pac ?? 80)}</span></div>
+                <div class="p-2 rounded-xl bg-black/45 border border-white/10"><span class="text-rose-300 block">تسديد (SHO)</span><span class="text-lg text-white tabular-nums">${cap130(p.sho ?? 80)}</span></div>
+                <div class="p-2 rounded-xl bg-black/45 border border-white/10"><span class="text-amber-300 block">تمرير (PAS)</span><span class="text-lg text-white tabular-nums">${cap130(p.pas ?? 80)}</span></div>
+              </div>
+              <button id="btn-close-inspect" class="mt-4 w-full py-2.5 rounded-2xl bg-yellow-400 text-slate-950 font-black">إغلاق</button>
+            `;
+            inspectModal.classList.remove('hidden');
+            document.getElementById('btn-close-inspect').addEventListener('click', () => inspectModal.classList.add('hidden'));
+          });
+        });
+      }
+<!-- ... existing code ... -->
+          players.push({
+            id: `h_${idx}`, team: 'home', pos: slot.pos, role: slot.pos === 'GK' ? 'gk' : 'out',
+            x: hx, y: hy, homeX: hx, homeY: hy, vx: 0, vy: 0, angle: 0, radius: 13.5,
+            stamina: 100, tackleCooldown: 0, tackleTimer: 0, stunTimer: 0, runCycle: 0,
+            name: meta.name, number: meta.number, skin: meta.skin, hair: meta.hair,
+            playStyles: meta.playStyles || [],
+            def: cap130(meta.def ?? 75), pac: cap130(meta.pac), sho: cap130(meta.sho), pas: cap130(meta.pas)
+          });
+        });
+      function setCommentary(text) {
+        const el = document.getElementById('match-commentary');
+        if (!el) return;
+        el.textContent = text;
+        el.classList.remove('hidden');
+        clearTimeout(setCommentary._t);
+        setCommentary._t = setTimeout(() => el.classList.add('hidden'), 2600);
+      }
+
+      function drawArticulatedPlayer(p) {
+        const isHome = p.team === 'home';
+        const isActive = isHome && p.id === activePlayerId;
+        const speed = Math.hypot(p.vx, p.vy);
+        const stride = Math.sin(p.runCycle) * Math.min(1, speed / 120);
+        const bootColor = isHome ? (save.bootColor || '#38bdf8') : '#f97316';
+        const jerseyColor = p.role === 'gk' ? (isHome ? '#22c55e' : '#eab308') : (isHome ? (save.kitColor || '#facc15') : '#ef4444');
+        const shortsColor = isHome ? '#0f172a' : '#1e293b';
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+
+        // Ground shadow & active control ring
+        ctx.fillStyle = 'rgba(0,0,0,0.34)';
+        ctx.beginPath();
+        ctx.ellipse(0, 6, 15, 9, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (isActive) {
+          ctx.strokeStyle = 'rgba(250, 204, 21, 0.95)';
+          ctx.lineWidth = 2.6;
+          ctx.beginPath();
+          ctx.ellipse(0, 4, 19, 13, 0, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        ctx.rotate(p.angle);
+
+        // Articulated legs + colored football boots (نعل/أحذية كورة)
+        const leftFootX = -4 + stride * 7;
+        const rightFootX = -4 - stride * 7;
+        ctx.strokeStyle = p.skin;
+        ctx.lineWidth = 4.2;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(-2, -5.5); ctx.lineTo(leftFootX, -6);
+        ctx.moveTo(-2, 5.5);  ctx.lineTo(rightFootX, 6);
+        ctx.stroke();
+
+        // Boots (studs/cleats)
+        ctx.fillStyle = bootColor;
+        ctx.beginPath();
+        ctx.roundRect(leftFootX - 2, -8.5, 8.5, 4.5, 2);
+        ctx.roundRect(rightFootX - 2, 4, 8.5, 4.5, 2);
+        ctx.fill();
+
+        // Shorts
+        ctx.fillStyle = shortsColor;
+        ctx.beginPath();
+        ctx.roundRect(-8, -8.5, 11, 17, 4);
+        ctx.fill();
+
+        // Shoulders & Torso with jersey stripes & collar
+        ctx.fillStyle = jerseyColor;
+        ctx.beginPath();
+        ctx.roundRect(-10, -12, 20, 24, 7);
+        ctx.fill();
+
+        // Jersey shoulder stripe
+        ctx.fillStyle = 'rgba(255,255,255,0.22)';
+        ctx.fillRect(-6, -11, 12, 3);
+        ctx.fillRect(-6, 8, 12, 3);
+
+        // Back number
+        ctx.fillStyle = isHome ? '#09090b' : '#ffffff';
+        ctx.font = '900 8px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(String(p.number), -2, 0.5);
+
+        // Head & Hair
+        ctx.fillStyle = p.skin;
+        ctx.beginPath();
+        ctx.arc(4.5, 0, 6.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = p.hair;
+        ctx.beginPath();
+        ctx.arc(3.2, 0, 6.2, Math.PI * 0.55, Math.PI * 1.45);
+        ctx.fill();
+
+        ctx.restore();
+
+        // Nameplate above player
+        ctx.fillStyle = 'rgba(2, 6, 23, 0.72)';
+        ctx.fillRect(p.x - 24, p.y - 26, 48, 12);
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '700 8.5px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(p.name, p.x, p.y - 17);
+      }
+
+      function applyPlayStyleKick(shooter, targetX, targetY, isShot) {
+        const styles = shooter.playStyles || [];
+        const dx = targetX - ball.x;
+        const dy = targetY - ball.y;
+        const dist = Math.hypot(dx, dy) || 1;
+        const nx = dx / dist;
+        const ny = dy / dist;
+
+        let speed = isShot ? (430 + (shooter.sho - 80) * 2.2) : (310 + (shooter.pas - 80) * 1.4);
+        let curve = 0;
+        if (isShot && styles.includes('power')) {
+          speed *= 1.18;
+          setCommentary(`💥 صاروخية من ${shooter.name}!`);
+        } else if (isShot && styles.includes('finesse')) {
+          curve = (ny >= 0 ? -1 : 1) * 145;
+          setCommentary(`🌀 تسديدة مقوسة رائعة من ${shooter.name}!`);
+        } else if (!isShot && styles.includes('incisive')) {
+          speed *= 1.14;
+          setCommentary(`🎯 تمريرة دقيقة حاسمة من ${shooter.name}!`);
+        }
+
+        ball.vx = nx * speed;
+        ball.vy = ny * speed;
+        ball.curve = curve;
+        ball.ownerId = null;
+        ball.lastTouchTeam = shooter.team;
+        sfx.playKick(isShot);
+      }
+            showToast(`تم تبديل ${getRosterPlayer(outId).name} ⇄ ${np.name}`);
+<!-- ... existing code ... -->
